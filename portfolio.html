@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Все работы — Влада, GIS-специалист</title>
+  <meta name="description" content="Портфолио GIS-проектов: пространственный анализ, градостроительство, ДЗЗ, картография и автоматизация GIS-задач.">
+  
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0369a1">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Все работы — Влада, GIS-специалист">
+  <meta property="og:description" content="Портфолио GIS-проектов: пространственный анализ, градостроительство, ДЗЗ, картография и автоматизация GIS-задач.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Защита: разрешены только файлы с вашего сайта. Если подключите внешний ресурс (аналитику, карту), добавьте его домен сюда. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <link rel="stylesheet" href="fonts/fonts.css">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0369a1;
+      --accent-soft: rgba(3, 105, 161, 0.1);
+      --accent-2: #059669;
+      --border: #e2e8f0;
+      --shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: #075985 !important; color: #fff !important; }
+
+    .burger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 28px;
+      height: 20px;
+      position: relative;
+    }
+    .burger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--text);
+      position: absolute;
+      left: 0;
+      transition: var(--transition);
+    }
+    .burger span:nth-child(1) { top: 0; }
+    .burger span:nth-child(2) { top: 9px; }
+    .burger span:nth-child(3) { top: 18px; }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 140px 24px 40px;
+      text-align: center;
+      background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto 8px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-top: 20px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    /* FILTERS */
+    .filters {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* GRID */
+    .portfolio-section {
+      padding: 0 24px 100px;
+    }
+    .portfolio-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(2, 132, 199, 0.25);
+    }
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .project-body { padding: 20px; }
+    .project-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .project-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: gap var(--transition);
+    }
+    .project-btn:hover { gap: 10px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .empty-state.visible { display: block; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      overflow-y: auto;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      transform: translateY(-30px);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-top: 20px;
+      position: relative;
+    }
+    .modal-overlay.active .modal { transform: translateY(0); }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.6);
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background var(--transition);
+    }
+    .modal-close:hover { background: rgba(15, 23, 42, 0.85); }
+    .modal-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px 20px 0 0;
+      display: block;
+    }
+    .modal-body { padding: 32px; }
+    .modal-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .modal-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .modal-body p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+    .modal-results {
+      background: rgba(5, 150, 105, 0.08);
+      border-left: 3px solid var(--accent-2);
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 20px;
+    }
+    .modal-results h4 {
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .modal-results p { margin: 0; color: var(--text); }
+
+
+    /* НАВИГАЦИЯ ПО РАБОТАМ И LIGHTBOX */
+    .modal-nav {
+      position: absolute; top: 140px; left: 0; right: 0;
+      display: flex; justify-content: space-between;
+      padding: 0 12px; pointer-events: none; z-index: 5;
+    }
+    .modal-nav button, .image-nav button {
+      width: 42px; height: 42px; border: none; border-radius: 50%;
+      background: rgba(15,23,42,.65); color: #fff; font-size: 1.5rem;
+      cursor: pointer; pointer-events: auto; transition: .2s;
+    }
+    .modal-nav button:hover, .image-nav button:hover {
+      background: rgba(15,23,42,.9); transform: scale(1.05);
+    }
+    .modal-img { cursor: zoom-in; }
+    .project-download { margin-left: 18px; text-decoration: none; }
+    .lightbox-overlay {
+      position: fixed; inset: 0; z-index: 500; background: rgba(5,10,20,.94);
+      display: flex; align-items: center; justify-content: center; padding: 60px 20px;
+      opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
+    }
+    .lightbox-overlay.active { opacity: 1; visibility: visible; }
+    .lightbox-img { max-width: 90vw; max-height: 86vh; object-fit: contain; border-radius: 8px; }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 22px; width: 44px; height: 44px;
+      border: none; border-radius: 50%; background: rgba(255,255,255,.14);
+      color: #fff; font-size: 1.7rem; cursor: pointer; z-index: 2;
+    }
+    .image-nav {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 22px; pointer-events: none;
+    }
+    .image-nav button { pointer-events: auto; }
+    .image-counter {
+      position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+      color: #fff; background: rgba(15,23,42,.65); padding: 5px 12px;
+      border-radius: 999px; font-size: .85rem;
+    }
+    @media (max-width: 700px) {
+      .modal-nav { top: 100px; }
+      .project-download { margin-left: 0; margin-top: 10px; }
+      .lightbox-overlay { padding: 50px 10px; }
+    }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    footer {
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .burger { display: block; }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Влада <span>ProKarta</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#about">Обо мне</a></li>
+        <li><a href="index.html#portfolio">Портфолио</a></li>
+        <li><a href="index.html#services">Услуги</a></li>
+        <li><a href="index.html#contacts" class="nav-cta">Связаться</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <h1>Все работы</h1>
+    <p>Проекты по пространственному анализу, градостроительству, ДЗЗ и автоматизации GIS-задач</p>
+    <a href="index.html" class="back-link">← Вернуться на главную</a>
+  </header>
+
+  <!-- ФИЛЬТРЫ -->
+  <div class="filters" id="filters">
+    <button class="filter-btn active" aria-pressed="true" data-filter="all">Все</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="пространственный анализ">Пространственный анализ</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="градостроительство">Градостроительство</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="спутниковые данные">Спутниковые данные</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="вегетационные индексы">Вегетационные индексы</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="python">Python</button>
+  </div>
+
+  <section class="portfolio-section">
+    <div class="portfolio-grid" id="portfolioGrid">
+      <!-- Карточки генерируются через JS -->
+    </div>
+    <div class="empty-state" id="emptyState">
+      По выбранному фильтру пока нет проектов
+    </div>
+  </section>
+
+  <footer>
+    <div style="max-width:1100px;margin:0 auto;">
+      © <span id="year">2026</span> Влада · GIS-специалист · Все права защищены
+    </div>
+  </footer>
+
+  <!-- МОДАЛКА -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div class="modal-nav">
+        <button id="prevProject" aria-label="Предыдущая работа">‹</button>
+        <button id="nextProject" aria-label="Следующая работа">›</button>
+      </div>
+      <img alt="" class="modal-img" id="modalImg">
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div id="modalDesc"></div>
+        <div class="modal-results" id="modalResults">
+          <h4>Результат</h4>
+          <p id="modalResultText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Просмотр изображения" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+    <div class="image-nav">
+      <button id="prevImage" aria-label="Предыдущее изображение">‹</button>
+      <button id="nextImage" aria-label="Следующее изображение">›</button>
+    </div>
+    <img alt="" class="lightbox-img" id="lightboxImg">
+    <div class="image-counter" id="imageCounter"></div>
+  </div>
+
+  <script>
+    // ===== ВСЕ ПРОЕКТЫ =====
+    // categories — для фильтров (в нижнем регистре)
+    const allProjects = [
+      {
+        id: 1, title: "Анализ мощности образовательных организаций",
+        short: "Анализ фактической наполняемости школ и дошкольных организаций и обеспеченности жилых территорий.",
+        img: "images/education-1.jpg",
+        images: ["images/education-1.jpg", "images/education-2.jpg"],
+        categories: ["пространственный анализ","градостроительство"],
+        tags: ["Пространственный анализ","Градостроительство"],
+        desc: `<p>Анализ фактических данных о наполняемости общеобразовательных и дошкольных организаций в Севастополе в сопоставлении с нормативными показателями.</p><p>Использовались данные о количестве проживающих в муниципальных округах и фактическом числе обучающихся.</p>`,
+        result: "Получены тематические карты для оценки обеспеченности жилых территорий образовательной инфраструктурой."
+      },
+      {
+        id: 2, title: "Заработная плата работников по субъектам РФ",
+        short: "Круговая картодиаграмма динамики среднемесячной заработной платы по субъектам РФ за 2001–2024 годы.",
+        img: "images/salary.jpg",
+        images: ["images/salary.jpg"],
+        categories: ["пространственный анализ"], tags: ["Пространственный анализ","Картография"],
+        desc: `<p>Круговая картодиаграмма демонстрирует среднюю зарплату по данным Росстата о среднемесячной номинальной начисленной заработной плате по полному кругу организаций по субъектам РФ с 2001 по 2024 год </p>`,
+        result: "Наглядное представление статистических данных без необходимости использовать большой объём текста."
+      },
+      {
+        id: 3, title: "Оценка фитомассы лесов",
+        short: "Оценка фитомассы древесных сообществ Юго-Западного Крыма по Sentinel-2 и наземным данным.",
+        img: "images/phytomass.jpg",
+        images: ["images/phytomass.jpg", "images/phytomass_hvoi.jpg", "images/phytomass_listv.jpg"],
+        categories: ["спутниковые данные", "вегетационные индексы"], tags: ["Спутниковые данные","Вегетационные индексы"],
+        desc: `<p>На основе классификации спутниковых изображений Sentinel-2 и наземных данных проведено дешифрирование снимка и построены регрессионные зависимости.</p><p>Оценивалась фитомасса лиственных, хвойных и можжевеловых лесов.</p>`,
+        result: "Результаты использовались в дипломной работе по расчёту фитомассы."
+      },
+      {
+        id: 4, title: "Импорт мясной продукции в Москву",
+        short: "Накопительная карта потоков ввоза мясной продукции в Москву из других городов.",
+        img: "images/meat.jpeg",
+        images: ["images/meat.jpeg"],
+        categories: ["пространственный анализ"], tags: ["Пространственный анализ","Логистика"],
+        desc: `<p>Создана накопительная карта потоков. Толщина линии соответствует объёму ввоза. Использовались данные Федеральной службы государственной статистики.</p>`,
+        result: "Наглядное представление потоков продовольственных товаров для анализа логистики и снабжения."
+      },
+      {
+        id: 5, title: "Пешеходная доступность аптек в Севастополе",
+        short: "Оценка доступности аптек для жителей микрорайона с использованием 5-минутных зон пешеходной доступности.",
+        img: "images/apteki.jpg",
+        images: ["images/apteki.jpg"],
+        categories: ["пространственный анализ","градостроительство"], tags: ["Пространственный анализ","Градостроительство"],
+        desc: `<p>Оценена доступность аптек для жителей микрорайона с использованием 5-минутных зон пешеходной доступности и пространственного анализа жилой застройки</p>`,
+        result: "Получены карты доступности, которые легли в основу планирования строительства новой аптеки"
+      },
+      {
+        id: 6, title: "Python-скрипт для работы с координатами",
+        short: "Автоматизация проверки координат и создания новой геометрии без третьего знака после запятой.",
+        img: "images/project_6.jpg",
+        images: ["images/project_6.jpg"],
+        categories: ["python"], tags: ["Python","Автоматизация GIS-задач"],
+        desc: `<p>Python-скрипт помогает находить третий знак после запятой в координатах и создавать новую геометрию без третьего знака после запятой.</p>`,
+        result: "Существенно облегчилась работа в нахождении неправильных координат земельных участков или территориальных зон и исправлению геометрии без третьего знака после запятой."
+      },
+      {
+        id: 7, title: "Межгодовая изменчивость растительного покрова Крыма",
+        short: "Анализ NDVI и его связи с климатическими факторами",
+        img: "images/ndvi.png",
+        images: ["images/ndvi.png","images/dinamic.jpg"],
+        categories: ["спутниковые данные", "вегетационные индексы"], tags: ["Спутниковые данные","Вегетационные индексы"],
+        desc: `<p>Для разных типов растительности были выявлены различные тенденции изменения NDVI. Наиболее выраженный положительный тренд отмечен для сосновых лесов и степей яйл. Связь NDVI с температурой также различалась между природными сообществами: для лесных территорий выявлена положительная корреляция, тогда как для степных участков — отрицательная. Для степных экосистем дополнительно обнаружена связь NDVI с количеством осадков. Ссылка на полный текст: https://elibrary.ru/item.asp?id=81315154</p>`,
+        result: "Результаты использовались в научной работе"
+      }
+      
+    ];
+
+    // Рендер карточек
+    const grid = document.getElementById('portfolioGrid');
+    const emptyState = document.getElementById('emptyState');
+
+    function renderProjects(filter = 'all') {
+      grid.innerHTML = '';
+      const filtered = filter === 'all'
+        ? allProjects
+        : allProjects.filter(p => p.categories.includes(filter));
+
+      if (filtered.length === 0) {
+        emptyState.classList.add('visible');
+        return;
+      }
+      emptyState.classList.remove('visible');
+
+      filtered.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        card.dataset.id = p.id;
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" class="project-img" loading="lazy" decoding="async">
+          <div class="project-body">
+            <div class="project-tags">
+              ${p.tags.slice(0, 2).map(t => `<span class="project-tag">${t}</span>`).join('')}
+            </div>
+            <h3>${p.title}</h3>
+            <p>${p.short}</p>
+            <button class="project-btn">Подробнее →</button>
+            ${p.id === 6 ? '<a class="project-btn project-download" href="python_coordinates.py" download onclick="event.stopPropagation()">↓ Скачать .py</a>' : ''}
+          </div>
+        `;
+        card.addEventListener('click', () => openModal(p));
+        grid.appendChild(card);
+      });
+    }
+
+    // Фильтры
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Модалка + навигация
+    const overlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalResultText = document.getElementById('modalResultText');
+    const prevProject = document.getElementById('prevProject');
+    const nextProject = document.getElementById('nextProject');
+    const lightboxOverlay = document.getElementById('lightboxOverlay');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const prevImage = document.getElementById('prevImage');
+    const nextImage = document.getElementById('nextImage');
+    const imageCounter = document.getElementById('imageCounter');
+    let currentProjectIndex = 0;
+    let currentImageIndex = 0;
+    let lastFocus = null;
+
+    function getProjectImages(project) { return project.images || [project.img]; }
+
+    function renderModal(project) {
+      const images = getProjectImages(project);
+      modalImg.src = images[currentImageIndex];
+      modalImg.alt = project.title;
+      modalTitle.textContent = project.title;
+      modalMeta.innerHTML = project.tags.filter(Boolean).map(t => `<span class="modal-tag">${t}</span>`).join('');
+      modalDesc.innerHTML = project.desc;
+      modalResultText.textContent = project.result;
+    }
+
+    function openModal(project) {
+      currentProjectIndex = allProjects.findIndex(p => p.id === project.id);
+      currentImageIndex = 0;
+      renderModal(project);
+      lastFocus = document.activeElement;
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => modalClose.focus(), 50);
+    }
+
+    function changeProject(direction) {
+      currentProjectIndex = (currentProjectIndex + direction + allProjects.length) % allProjects.length;
+      currentImageIndex = 0;
+      renderModal(allProjects[currentProjectIndex]);
+    }
+    prevProject.addEventListener('click', () => changeProject(-1));
+    nextProject.addEventListener('click', () => changeProject(1));
+
+    modalImg.addEventListener('click', () => {
+      const project = allProjects[currentProjectIndex], images = getProjectImages(project);
+      lightboxImg.src = images[currentImageIndex];
+      lightboxImg.alt = project.title;
+      imageCounter.textContent = images.length > 1 ? `${currentImageIndex + 1} / ${images.length}` : '';
+      prevImage.style.display = images.length > 1 ? 'block' : 'none';
+      nextImage.style.display = images.length > 1 ? 'block' : 'none';
+      lightboxOverlay.classList.add('active');
+      lightboxOverlay.setAttribute('aria-hidden','false');
+    });
+
+    function changeImage(direction) {
+      const images = getProjectImages(allProjects[currentProjectIndex]);
+      if (images.length < 2) return;
+      currentImageIndex = (currentImageIndex + direction + images.length) % images.length;
+      lightboxImg.src = images[currentImageIndex];
+      modalImg.src = images[currentImageIndex];
+      imageCounter.textContent = `${currentImageIndex + 1} / ${images.length}`;
+    }
+    prevImage.addEventListener('click', () => changeImage(-1));
+    nextImage.addEventListener('click', () => changeImage(1));
+
+    function closeLightbox() {
+      lightboxOverlay.classList.remove('active');
+      lightboxOverlay.setAttribute('aria-hidden','true');
+    }
+    function closeModal() {
+      closeLightbox();
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    modalClose.addEventListener('click', closeModal);
+    lightboxClose.addEventListener('click', closeLightbox);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    lightboxOverlay.addEventListener('click', e => { if (e.target === lightboxOverlay) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (lightboxOverlay.classList.contains('active')) closeLightbox();
+        else if (overlay.classList.contains('active')) closeModal();
+      }
+      if (overlay.classList.contains('active') && !lightboxOverlay.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') changeProject(-1);
+        if (e.key === 'ArrowRight') changeProject(1);
+      }
+      if (lightboxOverlay.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') changeImage(-1);
+        if (e.key === 'ArrowRight') changeImage(1);
+      }
+    });
+
+    // Мобильное меню
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Первый рендер
+    renderProjects('all');
+  </script>
+</body>
+</html>
